@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgroTech Sustentável</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="logo">Agro<span>Sustentável</span></div>
+        <nav>
+            <a href="#inicio">Início</a>
+            <a href="#inovacoes">Inovações</a>
+            <a href="#interativo">Participe</a>
+        </nav>
+    </header>
+
+    <section id="inicio" class="hero">
+        <div class="hero-conteudo">
+            <h1>Agro Forte, Futuro Sustentável</h1>
+            <p>Descubra como a tecnologia está transformando o campo: produzindo mais alimentos e protegendo o nosso planeta.</p>
+            <a href="#inovacoes" class="btn">Explorar Tecnologias</a>
+        </div>
+    </section>
+
+    <section class="sobre-site">
+        <h2>Organização do Site</h2>
+        <p>Navegue pelo nosso portal para conhecer as principais inovações ecológicas do campo. Abaixo, você encontrará uma lista detalhada de tecnologias verdes e, no final, uma área interativa para deixar a sua opinião sobre o futuro do agro!</p>
+    </section>
+
+    <section id="inovacoes" class="card-container">
+        <h2>Tecnologias que Protegem e Produzem</h2>
+        
+        <div class="cards">
+            <div class="card">
+                <div class="card-icone">🛸</div>
+                <h3>Drones Inteligentes</h3>
+                <p>Mapeiam plantações e detectam pragas cirurgicamente. Isso evita o uso excessivo de defensivos químicos, aplicando-os apenas onde é realmente necessário.</p>
+            </div>
+
+            <div class="card">
+                <div class="card-icone">🚜</div>
+                <h3>Máquinas Verdes</h3>
+                <p>Tratores elétricos ou movidos a biogás reduzem drasticamente a emissão de gases poluentes no campo, substituindo o combustível fóssil por energia limpa.</p>
+            </div>
+
+            <div class="card">
+                <div class="card-icone">🌱</div>
+                <h3>Sensores de Solo</h3>
+                <p>Medem a umidade da terra em tempo real. Com esses dados, o sistema de irrigação só gasta a água estritamente necessária, combatendo o desperdício.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="interativo" class="interativo">
+        <h2>Sua Opinião Importa!</h2>
+        <p>Qual dessas tecnologias você acha que vai mudar o futuro mais rápido? Vote ou deixe uma sugestão de tecnologia que você quer ver aqui!</p>
+        
+        <form id="formulario-interativo" onsubmit="enviarVoto(event)">
+            <label for="tecnologia">Escolha a mais promissora:</label>
+            <select id="tecnologia" name="tecnologia">
+                <option value="drones">Drones Inteligentes</option>
+                <option value="tratores">Tratores a Biogás/Elétricos</option>
+                <option value="sensores">Sensores de Irrigação</option>
+            </select>
+
+            <label for="nome">Seu Nome:</label>
+            <input type="text" id="nome" placeholder="Digite seu nome" required>
+
+            <button type="submit" class="btn">Enviar Voto</button>
+        </form>
+
+        <div id="mensagem-feedback" class="feedback-oculto"></div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 - Projeto Escolar: Agro Forte, Futuro Sustentável. Desenvolvido com VS Code.</p>
+    </footer>
+
+    <script>
+        function enviarVoto(event) {
+            event.preventDefault();
+            const nome = document.getElementById('nome').value;
+            const tecnologia = document.getElementById('tecnologia').options[document.getElementById('tecnologia').selectedIndex].text;
+            
+            const feedback = document.getElementById('mensagem-feedback');
+            feedback.innerHTML = `Obrigado por participar, <strong>${nome}</strong>! Seu voto para <strong>${tecnologia}</strong> foi registrado com sucesso.`;
+            feedback.className = "feedback-exibir";
+            
+            document.getElementById('formulario-interativo').reset();
+        }
+    </script>
+</body>
+</html>
